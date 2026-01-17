@@ -1,0 +1,76 @@
+<div class="calculator-container">
+  <div class="calculator-wrapper">
+    <div class="calculator-display">
+      {{ store.display() }}
+    </div>
+
+    <div class="calculator-buttons">
+      <!-- Row 1 -->
+      <button class="btn btn-lg btn-secondary clear-btn" (click)="onClear()">
+        C
+      </button>
+      <button class="btn btn-lg btn-secondary" (click)="onBackspace()">
+        ← Backspace
+      </button>
+      <button class="btn btn-lg btn-warning" (click)="onOperation('/')">
+        ÷
+      </button>
+
+      <!-- Row 2 -->
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('7')">
+        7
+      </button>
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('8')">
+        8
+      </button>
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('9')">
+        9
+      </button>
+      <button class="btn btn-lg btn-warning" (click)="onOperation('*')">
+        ×
+      </button>
+
+      <!-- Row 3 -->
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('4')">
+        4
+      </button>
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('5')">
+        5
+      </button>
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('6')">
+        6
+      </button>
+      <button class="btn btn-lg btn-warning" (click)="onOperation('-')">
+        −
+      </button>
+
+      <!-- Row 4 -->
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('1')">
+        1
+      </button>
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('2')">
+        2
+      </button>
+      <button class="btn btn-lg btn-light number-btn" (click)="onDigit('3')">
+        3
+      </button>
+      <button class="btn btn-lg btn-warning" (click)="onOperation('+')">
+        +
+      </button>
+
+      <!-- Row 5 -->
+      <button
+        class="btn btn-lg btn-light number-btn zero-btn"
+        (click)="onDigit('0')"
+      >
+        0
+      </button>
+      <button class="btn btn-lg btn-light number-btn" (click)="onDecimal()">
+        .
+      </button>
+      <button class="btn btn-lg btn-success equals-btn" (click)="onEquals()">
+        =
+      </button>
+    </div>
+  </div>
+</div>

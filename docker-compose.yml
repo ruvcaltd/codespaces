@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  calculator-api:
+    build:
+      context: ./CalculatorApi
+      dockerfile: Dockerfile
+    ports:
+      - "7093:7093"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=https://+:7093
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=YourPassword123!
+    volumes:
+      - ~/.aspnet/https:/https:ro
+    networks:
+      - calculator-net
+
+  calculator-app:
+    build:
+      context: ./CalculatorApp
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - calculator-api
+    networks:
+      - calculator-net
+
+networks:
+  calculator-net:
+    driver: bridge
